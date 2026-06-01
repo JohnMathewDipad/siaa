@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSU Vehicle Sticker - License Verified</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="form-side">
+        <h2 style="color: var(--psu-blue); margin-top: 0;">Driver Verification</h2>
+        
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="inName" placeholder="Full Name" oninput="liveUpdate()">
+        </div>
+
+        <div class="input-group">
+            <label>Student Number</label>
+            <input type="text" id="inID" placeholder="Student Number" oninput="liveUpdate()">
+        </div>
+
+        <div class="input-group">
+            <label>Plate Number</label>
+            <input type="text" id="inPlate" placeholder="Plate Number" oninput="liveUpdate()">
+        </div>
+
+        <div class="input-group">
+            <label>ID Photo (1x1 or 2x2)</label>
+            <input type="file" id="inPhoto" accept="image/*" onchange="handleImage(event, 'prevPhoto')">
+        </div>
+
+        <div class="license-upload">
+            <label>Upload Driver's License (Proof)</label>
+            <input type="file" id="inLicense" accept="image/*" onchange="handleLicense(event)">
+            <img id="licenseDisplay" class="license-preview">
+        </div>
+
+        <button id="genBtn" class="btn-main" onclick="alert('Sticker generated successfully!')">Generate Verified Sticker</button>
+    </div>
+
+    <div class="preview-side">
+        <div id="sticker-card">
+            <div class="s-header">PALAWAN STATE UNIVERSITY - STICKER 2026</div>
+            <div class="s-content">
+                <img id="prevPhoto" class="s-photo" src="https://via.placeholder.com/90">
+                <div class="s-details">
+                    <div class="s-label">Authorized Personnel</div>
+                    <div id="outName" class="s-val">--- ---</div>
+
+                    <div class="s-label">Student Number</div>
+                    <div id="outID" class="s-val" style="font-size: 13px;">--- ---</div>
+                    
+                    <div class="s-label">Plate Number</div>
+                    <div id="outPlate" class="s-val" style="color: #000000;">--- ---</div>
+
+                    <div class="s-label">Sticker Ref. No.</div>
+                    <div id="outRef" class="s-val" style="font-size: 12px; color: #312020;">#PENDING</div>
+                    
+                    <div class="s-label">Status</div>
+                    <div id="outStatus" class="s-val" style="font-size: 13px; color: #392a2a;">Waiting...</div>
+                </div>
+            </div>
+            <div id="vBadge" class="verified-badge">✓ LICENSE VERIFIED</div>
+            <div class="footer-stripe"></div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
